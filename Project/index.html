@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Media Gallery</title>
+    
+    <!-- Google Font Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+    <div class="header-content">
+        <h1>🖼️ Media Gallery</h1>
+        <p>Upload and organize your media files</p>
+    </div>
+    
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+</header>
+
+
+<!-- ================= FEATURES ================= -->
+<section class="features" aria-label="Gallery Features">
+    <article class="feature">
+        <div class="feature-icon">📤</div>
+        <h3>Drag & Drop</h3>
+        <span>Upload easily</span>
+    </article>
+    
+    <article class="feature">
+        <div class="feature-icon">🔍</div>
+        <h3>Search</h3>
+        <span>Find files quickly</span>
+    </article>
+    
+    <article class="feature">
+        <div class="feature-icon">✨</div>
+        <h3>Preview</h3>
+        <span>View in lightbox</span>
+    </article>
+</section>
+
+
+<!-- ================= UPLOAD AREA ================= -->
+<section class="upload-card" aria-labelledby="uploadTitle">
+    <h2 id="uploadTitle">📁 Upload Files</h2>
+    
+    <!-- Drag & Drop Zone -->
+    <div id="dropZone" class="drop-zone" role="button" tabindex="0">
+        <div class="drop-zone-content">
+            <span class="drop-icon">📁</span>
+            <p>Drag & drop files here or click to browse</p>
+        </div>
+    </div>
+    
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" accept="image/*,video/*,audio/*" multiple hidden>
+    
+    <!-- Upload Button -->
+    <button id="uploadBtn" class="upload-btn-alt">Choose Files</button>
+    
+    <p class="hint">Supported formats: JPG, PNG, GIF, MP4, WebM, MP3</p>
+</section>
+
+
+<!-- ================= MEDIA VIEWER ================= -->
+<section id="mediaViewerSection" class="media-viewer-section" hidden>
+    <div class="media-viewer-container">
+        <div class="viewer-header">
+            <h2 id="viewerTitle">Media Player</h2>
+            <button id="closeViewer" class="close-viewer-btn" aria-label="Close media viewer">✕</button>
+        </div>
+        
+        <div class="viewer-content">
+            <!-- Video / Audio Player -->
+            <div class="video-player-container">
+                <video id="mediaViewerVideo" class="media-viewer-video" controls hidden>
+                    <track id="subtitleTrack" kind="subtitles" label="English" default>
+                    Your browser does not support the video tag.
+                </video>
+                <audio id="mediaViewerAudio" class="media-viewer-audio" controls hidden>
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            
+            <!-- Subtitle Controls -->
+            <div class="subtitle-controls">
+                <label for="subtitleFileInput" class="upload-subtitle-label">📄 Upload Subtitles (.vtt)</label>
+                <input type="file" id="subtitleFileInput" accept=".vtt,.srt" hidden>
+                <div id="subtitleStatus" class="subtitle-status">No subtitles loaded</div>
+                <button id="clearSubtitles" class="btn-clear-subtitles">Clear Subtitles</button>
+            </div>
+            
+            <!-- File Info -->
+            <div class="viewer-info">
+                <p><strong>📄 File:</strong> <span id="viewerFileName"></span></p>
+                <p><strong>📅 Uploaded:</strong> <span id="viewerTimestamp"></span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery-section">
+    <div class="gallery-header">
+        <h2>Gallery</h2>
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search files..." aria-label="Search media files">
+    </div>
+    <div id="gallery" class="gallery"></div>
+    <p id="emptyState" class="empty-state">No media uploaded yet. Start by uploading files!</p>
+</section>
+
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+        <button class="lightbox-close" aria-label="Close preview">&times;</button>
+        <button class="lightbox-nav lightbox-prev" aria-label="Previous media">❮</button>
+        <div class="lightbox-media-container">
+            <img id="lightboxImage" class="lightbox-media" alt="Preview image" hidden>
+            <video id="lightboxVideo" class="lightbox-media" controls hidden></video>
+        </div>
+        <button class="lightbox-nav lightbox-next" aria-label="Next media">❯</button>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+</div>
+
+
+<!-- ================= TOAST ================= -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <p>📱 Responsive Media Gallery • Self-hosted</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
